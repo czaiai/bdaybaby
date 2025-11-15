@@ -1,0 +1,454 @@
+/* -------------------------------------- */
+/* 1. CSS Custom Properties for Theming */
+/* -------------------------------------- */
+:root {
+  --dark-bg-color: #0a0f1c;
+  --header-bg-color: #0d1b2a;
+  --text-color: #f0f8ff;
+  --primary-glow-color: #2d017eb7; /* Purple-blue */
+  --secondary-glow-color: #6e78ff; /* Lighter blue */
+  --yes-button-color: #030c91;
+  --no-button-color: #f44336;
+}
+
+/* -------------------------------------- */
+/* 2. Base Styles and Typography */
+/* -------------------------------------- */
+body {
+  font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+  background: var(--dark-bg-color);
+  color: var(--text-color);
+  margin: 0;
+  line-height: 1.7;
+  text-align: center;
+  overflow-x: hidden;
+  min-height: 100vh; /* Ensure body takes full viewport height */
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  background-color: var(--header-bg-color);
+  padding: 2rem 1rem;
+  border-bottom: 2px solid var(--primary-glow-color);
+  box-shadow: 0 0 20px var(--primary-glow-color);
+  display: none; /* Hidden initially, shown by JS */
+}
+
+header h1 {
+  margin: 0;
+  font-size: 2.8rem;
+  color: #ffffff;
+  text-shadow: 0 0 12px var(--primary-glow-color);
+}
+
+/* --- UPDATED NAVIGATION STYLES FOR PANNING GLOW --- */
+nav {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: center;
+}
+
+nav a {
+  margin: 0 1rem;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1.1em; /* Slightly increased size for better visibility */
+  text-shadow: 0 0 6px var(--primary-glow-color);
+
+  /* Key for Animation */
+  position: relative;
+  overflow: hidden; /* Hides the glow before it pans in */
+  padding: 5px 15px;
+  border-radius: 5px;
+  transition: color 0.4s ease; /* Transition for text color */
+  z-index: 1; /* Keep text above the glow */
+  cursor: pointer;
+}
+
+/* Create the panning, glowing rectangle */
+nav a::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--secondary-glow-color); /* The color of the panning rectangle */
+  box-shadow: 0 0 10px var(--secondary-glow-color);
+  opacity: 0;
+  z-index: -1; /* Place behind the text */
+  transform: translateX(-100%); /* Start off-screen to the left */
+  transition: transform 0.4s ease, opacity 0.4s ease; /* Panning effect transition */
+}
+
+nav a:hover {
+  color: var(--dark-bg-color); /* Change text color for contrast */
+  text-shadow: none; /* Remove text shadow on hover */
+}
+
+/* On hover, pan the rectangle across and make it visible */
+nav a:hover::after {
+  transform: translateX(0); /* Pans the rectangle to cover the entire link */
+  opacity: 1;
+}
+/* --- END UPDATED NAVIGATION STYLES --- */
+
+main { /* Add centering to main content */
+    flex-grow: 1; /* Allow main to take available space */
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Center vertically */
+    align-items: center; /* Center horizontally */
+    width: 100%;
+    padding-bottom: 60px; /* Adjust for fixed footer height */
+    box-sizing: border-box; /* Include padding in width calculation */
+}
+
+section {
+  padding: 3rem 1rem;
+  width: 100%; /* Sections can take full width of main */
+  max-width: 800px; /* Limit width for better readability on large screens */
+  box-sizing: border-box;
+  /* Add these for centering specific section content within main */
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Center content like h2, p, gallery */
+}
+
+h2 {
+  font-size: 2rem;
+  color: #ffffff;
+  text-shadow: 0 0 10px var(--primary-glow-color);
+  margin-bottom: 2rem;
+}
+
+h3 { /* Style for new h3 on home page */
+    font-size: 1.8rem;
+    color: var(--secondary-glow-color);
+    text-shadow: 0 0 8px var(--primary-glow-color);
+    margin-top: 3rem;
+    margin-bottom: 1.5rem;
+}
+
+
+p {
+  font-size: 1.5rem;
+  max-width: 700px;
+  margin: 0 auto 1rem;
+  text-shadow: 0 0 6px var(--primary-glow-color);
+}
+
+/* -------------------------------------- */
+/* 3. Layout Elements */
+/* -------------------------------------- */
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+/* Home Gallery for Surprises */
+.home-surprises {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    justify-content: center;
+    margin-top: 3rem;
+    padding-top: 1rem;
+    border-top: 1px dashed var(--primary-glow-color);
+}
+
+.home-surprises img {
+    width: 150px;
+    height: auto;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 2px solid var(--secondary-glow-color);
+    box-shadow: 0 0 12px var(--primary-glow-color);
+    opacity: 0.9;
+    transition: transform 0.3s ease;
+}
+
+.home-surprises img:hover {
+    transform: scale(1.1);
+}
+
+/* Home Buttons (Used for navigation links on Home) */
+.home-links {
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px dashed var(--primary-glow-color);
+}
+
+.home-links button {
+    background-color: #112d4e;
+    color: var(--secondary-glow-color);
+    border: 1px solid var(--secondary-glow-color);
+    font-size: 1.1em;
+    margin: 10px;
+    padding: 12px 25px;
+    box-shadow: 0 0 8px #0d1b2a;
+}
+
+.home-links button:hover {
+    background-color: var(--secondary-glow-color);
+    color: var(--dark-bg-color);
+    box-shadow: 0 0 15px var(--secondary-glow-color);
+}
+
+.gallery img, .gift-page img, .page img {
+  width: 260px;
+  max-width: 90%;
+  height: auto;
+  border-radius: 12px;
+  border: 3px solid var(--secondary-glow-color);
+  box-shadow: 0 0 18px var(--primary-glow-color);
+  transition: transform 0.3s ease;
+}
+
+.gallery img:hover {
+  transform: scale(1.07);
+}
+
+.letter {
+  max-width: 700px;
+  background-color: #112d4e;
+  margin: 2rem auto;
+  padding: 2.5rem;
+  border-radius: 14px;
+  border: 1px dashed var(--primary-glow-color);
+  box-shadow: 0 0 25px var(--primary-glow-color);
+  color: var(--text-color);
+  text-align: left;
+}
+
+.letter p {
+  margin-bottom: 1.2rem;
+  text-shadow: none;
+}
+
+/* -------------------------------------- */
+/* 4. Buttons */
+/* -------------------------------------- */
+.buttons {
+  margin-top: 2rem;
+}
+
+.buttons button, .back-button, .next-button, .try-button {
+  background-color: var(--primary-glow-color);
+  color: #ffffff;
+  border: none;
+  padding: 15px 30px;
+  margin: 10px;
+  border-radius: 5px;
+  font-size: 1.2em;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.2s, color 0.3s;
+  box-shadow: 0 0 10px var(--primary-glow-color);
+}
+
+.buttons button:hover, .next-button:hover, .try-button:hover {
+  background-color: #ffffff;
+  transform: scale(1.05);
+  box-shadow: 0 0 15px var(--primary-glow-color);
+  color: var(--dark-bg-color);
+}
+
+.yes-button {
+  background-color: var(--yes-button-color);
+  color: #00b7ff;
+}
+
+.yes-button:hover {
+  background-color: #0719ff;
+  color: #ffffff;
+}
+
+.no-button {
+  background-color: var(--no-button-color);
+  color: #00b7ff;
+}
+
+.no-button:hover {
+  background-color: #da190b;
+  color: #ffffff;
+}
+
+.back-button {
+  background-color: var(--yes-button-color);
+  color: white;
+  margin-top: 20px;
+}
+
+.back-button:hover {
+  background-color: #030c91;
+}
+
+.next-button {
+  background-color: var(--primary-glow-color);
+  margin-left: 10px;
+  margin-top: 20px;
+}
+
+/* -------------------------------------- */
+/* 5. Page Transitions & Animation Classes */
+/* -------------------------------------- */
+.page {
+  display: none;
+  animation: fadeIn 0.5s ease-in;
+}
+
+.active {
+  display: block;
+}
+
+/* Footer Fix: Fixed position */
+footer {
+  text-align: center;
+  padding: 1rem;
+  background-color: var(--header-bg-color);
+  font-size: 1rem;
+  color: #ffffff;
+  border-top: 2px solid var(--primary-glow-color);
+  box-shadow: 0 0 12px var(--primary-glow-color);
+  display: none; /* Hidden initially, shown by JS */
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  z-index: 10;
+}
+
+/* Keyframes */
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0); }
+}
+
+.floating {
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes bloom {
+  0% { transform: scale(0) rotate(0deg); opacity: 0; }
+  100% { transform: scale(1) rotate(360deg); opacity: 1; }
+}
+
+.animated-flower {
+  animation: bloom 2s ease-in-out;
+}
+
+/* Floating Hearts */
+.floating-hearts {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: -1;
+}
+
+.heart {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: #e70c0c;
+  transform: rotate(45deg);
+  animation: floatHeart 10s linear infinite;
+  box-shadow: 0 0 10px #830404;
+}
+
+@keyframes floatHeart {
+  0% {
+    top: 100%;
+    left: calc(100% * var(--x));
+    opacity: 1;
+    transform: scale(1) rotate(45deg);
+  }
+  100% {
+    top: -10%;
+    left: calc(100% * var(--x));
+    opacity: 0;
+    transform: scale(1.5) rotate(45deg);
+  }
+}
+
+
+/* ---------------------------------------------------- */
+/* 6. MOBILE VIEW OPTIMIZATIONS (Max Width 600px) */
+/* ---------------------------------------------------- */
+@media (max-width: 600px) {
+
+    body { padding: 0; }
+
+    header h1 {
+        font-size: 2rem;
+        padding: 0 0.5rem;
+    }
+
+    nav a {
+        font-size: 0.9rem;
+        margin: 0 0.4rem;
+    }
+
+    h2 {
+        font-size: 1.6rem;
+    }
+
+    p {
+        font-size: 1rem;
+        padding: 0 0.5rem;
+        text-shadow: none;
+    }
+
+    /* Full-width button group */
+    .buttons button, .back-button, .next-button, .try-button, .home-links button {
+        width: 90%;
+        display: block;
+        margin: 10px auto;
+        padding: 12px 20px;
+        font-size: 1.1em;
+    }
+
+    .next-button { margin-left: auto; }
+
+    /* Gallery Optimization */
+    .gallery {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .gallery img, .gift-page img, .page img {
+        width: 90%;
+        max-width: 300px;
+    }
+
+    .home-surprises {
+          gap: 1rem;
+    }
+
+    .home-surprises img {
+        width: 100px;
+    }
+
+    .letter {
+        margin: 1rem auto;
+        padding: 1.5rem;
+    }
+}

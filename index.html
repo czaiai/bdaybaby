@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Happy Birthday, Mahal! - Shan</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header id="main-header">
+    <h1 class="floating">TO THE MOST LOVING PERSON</h1>
+    <nav>
+      <a onclick="showPage('home')">Home</a>
+      <a onclick="showPage('photos')">Photos</a>
+      <a onclick="showPage('letter')">Letter</a>
+    </nav>
+  </header>
+
+  <main>
+    <div id="question-flower" class="page active">
+      <h2>Do you want to see my surprise for you?</h2>
+      <div class="buttons">
+        <button class="yes-button" onclick="showPage('flower-yes')">Yes</button>
+        <button class="no-button" onclick="showPage('flower-no')">No</button>
+      </div>
+    </div>
+
+    <div id="flower-yes" class="page">
+      <h2>To the most caring person I know. </h2>
+      <p>This flower represents my love and appreciation for you, mahal. Happy Birthday!</p>
+      <img class="animated-flower" src="flower.jpg" alt="A beautiful animated flower">
+      <br>
+      <button class="next-button" onclick="showPage('question-kisses')">Next Question</button>
+    </div>
+
+    <div id="flower-no" class="page">
+      <h2>Why you don't want to accept it? : ((( </h2>
+      <p>I'm sad, but bakit ayaw mo? Ulit ka, mahal! (You must say yes!)</p>
+      <img class="sad" src="sad 3.jpg" alt="A sad face emoji or image">
+      <button class="try-button" onclick="showPage('question-flower')">Try Again!</button>
+    </div>
+
+    <div id="question-kisses" class="page">
+      <h2>How about a kiss? hihi</h2>
+      <div class="buttons">
+        <button class="yes-button" onclick="showPage('kisses-yes')">Yes</button>
+        <button class="no-button" onclick="showPage('kisses-no')">No</button>
+      </div>
+    </div>
+
+    <div id="kisses-yes" class="page">
+      <h2> To the most awesome, loving, and handsome bebi! 💋</h2>
+      <p>Imagine these kisses from me, wrapping you in love on your birthday.</p>
+      <img class="animated-flower" src="kiss.jpg" alt="Kisses emoji or image">
+      <br>
+      <button class="next-button" onclick="showPage('question-cake')">Next Question</button>
+    </div>
+
+    <div id="kisses-no" class="page">
+      <h2>Why you don't want to accept it? : (((</h2>
+      <p>Sad na ako oh!! (You must say yes!)</p>
+      <img class = "sad" src = "sad 2.jpg" alt="A second sad face emoji or image">
+      <button class="try-button" onclick="showPage('question-kisses')">Ulit, why ayaw mo?!</button>
+    </div>
+
+    <div id="question-cake" class="page">
+      <h2>How about a cake for your birthday?</h2>
+      <div class="buttons">
+        <button class="yes-button" onclick="showPage('cake-yes')">Yes</button>
+        <button class="no-button" onclick="showPage('cake-no')">No</button>
+      </div>
+    </div>
+
+    <div id="cake-yes" class="page">
+      <h2> Happy birthday, mahalan! </h2>
+      <p>This cake is made with love, just for you.</p>
+      <img class="animated-flower" src="cake.gif" alt="Animated birthday cake">
+      <br>
+      <button class="next-button" onclick="showPage('home')">Go to Home Page</button>
+    </div>
+
+    <div id="cake-no" class="page">
+      <h2>Why you don't want to accept it? : (((</h2>
+      <p>Tanggapin mo na kasi! (You must say yes!)</p>
+      <img class = "sad" src = "sad 1.jpg" alt="A third sad face emoji or image">
+      <button class="try-button" onclick="showPage('question-cake')">Ayaw, mag-yes ka!</button>
+    </div>
+
+    <section id="home" class="page">
+      <h2 class="floating">Happy Birthday, Mahal!</h2>
+      <h3>Your Special Surprises! ✨</h3>
+      <div class="home-surprises">
+        <img src="flower.jpg" alt="Your flower gift" />
+        <img src="kiss.jpg" alt="Your kiss gift" />
+        <img src="cake.gif" alt="Your cake gift" />
+      </div>
+
+      <div class="home-links">
+        <h3>Explore More Love</h3>
+        <button onclick="showPage('photos')">See Our Photos 📸</button>
+        <button onclick="showPage('letter')">Read My Letter 💌</button>
+      </div>
+    </section>
+
+    <section id="photos" class="page">
+      <h2>📸 Our Radiant Gallery</h2>
+      <div class="gallery">
+        <img src="photo1.png" alt="Couple photo 1, Us glowing together" />
+        <img src="photo2.png" alt="Couple photo 2, A bright memory" />
+        <img src="photo3.png" alt="Couple photo 3, Shining with love" />
+        <img src="photo4.jpg" alt="Couple 4"/>
+        <img src="photo5.jpg"/>
+      </div>
+      <button class="back-button" onclick="showPage('home')">Back to Home</button>
+    </section>
+
+    <section id="letter" class="page">
+      <h2>💌 A Letter for my boyfie</h2>
+      <div class="letter">
+        <p>Hi, Shanbebi! (HAHAHAHA pangit pa rin ng bebu),</p>
+        <p>
+          Happy birthday to my most loving, caring, selfless, and radiant boyfriend — the one who filled all the gaps in my life. 
+          I hope this coming year brings you as much joy and light as you bring to me every single day. 
+          I hope every smile you share continues to shine. 
+          You are my calm, my warmth, and my favorite flavor of life.
+        </p>
+
+        <p> Thank you for always making sure I feel loved and cherished. 
+          You never fail to remind and show me how much you care, even when I am at my worst. 
+          I am so grateful for you — my boyfriend, my partner, my ride or die. 
+          I hope all your wishes come true, and that all your worries and problems fade away.
+          Do not forget to take good care of yourself, okay? Mag-aaway tayo kapag hindi mo ginawa!
+          Palagi na lang me nag-aalala kapag dinadala ka sa hospital kasi paano kung may mangyari sa'you?
+          Paano naman ako? hayss, wawa naman ako bebi non. 
+        </p>
+
+        <p> And syempre, happy 11th monthsary, mahal ko! Grabe, kung hindi siguro ako umamin noon, 
+          torpe ka pa rin until now — nambabakod nang patago tapos biglang magseselos HAHAHAHAHAHA. 
+          Thank you for always bringing joy into my life, mahal. I am so blessed to have you.
+        </p>
+
+        <p> 
+            I know you are going through a lot right now, and I want you to know that I am here for you. 
+            I will always be here for you, no matter what. I will always support you in everything you do, 
+            and I will always be your biggest supporter hihi, your pretty girlfriend. You are not alone in this fight, mahal. 
+            I am here to help you face whatever is holding you back.
+        </p> 
+
+        <p> 
+          And, I hope that soon, when things finally go according to your desires and plans, 
+          I will get the chance to see you. I wannaaaa see youuuu, mahal. Damot mo, ayaw mo kasi mag-call — 
+          pero I understand naman. Okay lang, pero I hope you also find the courage to face and 
+          fight whatever is holding you back to do it except your ka-busy-han kasi I trully understand that,
+          para pwede ko na marinig ang boses mo at makita ka. Duh?! How I wish I could teleport next to you!!
+        </p>
+
+        <p> Anw, happy birthday again, mahal & happy 11th monthsary! I love you so much! Iloveyouu iloveyouu, bebi!!
+        <br />
+        Love,<br />
+        Geanepretty</p>
+      </div>
+      <button class="back-button" onclick="showPage('home')">Back to Home</button>
+    </section>
+  </main>
+
+  <footer id="main-footer">
+    © Happy birthday! · I love you so much!
+  </footer>
+
+  <div class="floating-hearts">
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+    <div class="heart"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
